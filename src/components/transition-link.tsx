@@ -31,7 +31,7 @@ export function TransitionLink({
         return
       }
 
-      if (href.startsWith("#")) {
+      if (href.startsWith("#") || props.target === "_blank") {
         onNavigate?.()
         return
       }
@@ -52,7 +52,7 @@ export function TransitionLink({
         return
       router.push(href)
     },
-    [href, onNavigate, router],
+    [href, onNavigate, props.target, router],
   )
 
   return (

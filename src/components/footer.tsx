@@ -4,7 +4,7 @@ import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef } from "react"
 import { TransitionLink } from "@/components/transition-link"
-import { hasReserveCta, siteRoutes } from "@/data/site-navigation"
+import { externalLinkProps, hasReserveCta, siteRoutes } from "@/data/site-navigation"
 
 const year = new Date().getFullYear()
 
@@ -71,6 +71,7 @@ export function Footer() {
                   className="animated-underline w-max font-body text-sm font-semibold tracking-[0.14em] text-pink uppercase md:text-base"
                   href={route.href}
                   key={route.href}
+                  {...externalLinkProps(route.href)}
                 >
                   {route.label}
                 </TransitionLink>

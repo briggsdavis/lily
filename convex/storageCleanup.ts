@@ -14,7 +14,13 @@ export const deleteUnused = internalMutation({
     const uuids = new Set<string>()
     for (const row of await ctx.db.query("pageMedia").collect()) ids.add(row.storageId)
     for (const row of await ctx.db.query("popups").collect()) if (row.imageId) ids.add(row.imageId)
-    for (const table of ["menuPages", "events", "pageDocuments", "announcements", "popups"] as const)
+    for (const table of [
+      "menuPages",
+      "events",
+      "pageDocuments",
+      "announcements",
+      "popups",
+    ] as const)
       for (const row of await ctx.db.query(table).collect())
         for (const uuid of JSON.stringify(row).match(storageUuid) ?? []) uuids.add(uuid)
 

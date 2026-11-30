@@ -9,7 +9,7 @@ import type { FocusEvent, KeyboardEvent as ReactKeyboardEvent, SyntheticEvent } 
 import { useDisabledPages } from "@/components/page-visibility"
 import { TransitionLink } from "@/components/transition-link"
 import { menuCategories } from "@/data/menu"
-import { siteRoutes, topLevelPath } from "@/data/site-navigation"
+import { externalLinkProps, siteRoutes, topLevelPath } from "@/data/site-navigation"
 import { publicMenuPagesRef } from "@/lib/admin-api"
 import { isPageEnabled } from "@/lib/page-visibility"
 
@@ -132,6 +132,7 @@ export function Navbar({
                 className="group flex items-center justify-between py-4 font-body text-4xl uppercase aria-[current=page]:text-pink"
                 href={route.href}
                 onNavigate={closeMenu}
+                {...externalLinkProps(route.href)}
               >
                 <span>{route.label}</span>
                 <ArrowUpRightIcon
@@ -223,6 +224,7 @@ export function Navbar({
                   onKeyDown={route.href === "/menu" ? enterMenuPanel : undefined}
                   onMouseEnter={route.href === "/menu" ? openMenuPanel : closeMenuPanel}
                   onNavigate={closeNavigation}
+                  {...externalLinkProps(route.href)}
                 >
                   {route.label}
                 </TransitionLink>
