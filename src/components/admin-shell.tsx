@@ -7,6 +7,7 @@ import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import type { DragEvent, ReactNode } from "react"
 import { useCallback, useEffect, useState } from "react"
+import { api } from "#/_generated/api"
 import { AdminPageToggle } from "@/components/admin-page-toggle"
 import { AdminButton, AdminModal, ImageField, adminInput } from "@/components/admin-ui"
 import { events as initialEvents } from "@/data/events"
@@ -95,6 +96,7 @@ const blankPage = (): NewPage => ({
 })
 
 export function AdminShell({ children }: { children: ReactNode }) {
+  const viewer = useQuery(api.admin.viewer)
   const pages = useQuery(adminMenuPagesRef, { archived: false })
   const events = useQuery(adminEventsRef, { archived: false })
   const initializeContent = useMutation(initializeContentRef)
@@ -349,6 +351,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
         ))}
         <hr className="mx-5 my-4 border-white/15" />
         <NavLink href="/admin/faq" label="FAQ" onNavigate={close} />
+        {viewer && viewer.role !== "admin" && (
+          <NavLink href="/admin/access" label="Access" onNavigate={close} />
+        )}
       </nav>
       <button
         className="m-4 min-h-10 rounded-lg border border-white/15 px-3 text-left text-sm font-medium text-white/70 transition-colors hover:bg-white/8 hover:text-white"

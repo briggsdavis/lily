@@ -28,6 +28,13 @@ const menuSection = v.object({
 
 export default defineSchema({
   ...authTables,
+  adminAccess: defineTable({
+    email: v.string(),
+    role: v.union(v.literal("super"), v.literal("admin")),
+    addedBy: v.string(),
+  })
+    .index("by_email", ["email"])
+    .index("by_addedBy", ["addedBy"]),
   announcements: defineTable({ ...announcementFields, updatedAt: v.number() }).index("by_active", [
     "active",
   ]),

@@ -1,23 +1,20 @@
-import { getAuthUserId } from "@convex-dev/auth/server"
 import { v } from "convex/values"
 import { mutation, query } from "./_generated/server"
+import { getAccess } from "./access"
 import { isAllowedAdminEmail } from "./adminAccess"
 
 export const viewer = query({
   args: {},
-  returns: v.union(v.object({ email: v.string() }), v.null()),
+  returns: v.union(
+    v.object({
+      email: v.string(),
+      role: v.union(v.literal("master"), v.literal("super"), v.literal("admin")),
+    }),
+    v.null(),
+  ),
   handler: async (ctx) => {
-    const userId = await getAuthUserId(ctx)
-    if (userId === null) {
-      return null
-    }
-
-    const user = await ctx.db.get("users", userId)
-    if (user?.email === undefined || !isAllowedAdminEmail(user.email)) {
-      return null
-    }
-
-    return { email: user.email }
+    const access = await getAccess(ctx)
+    return access ? { email: access.email, role: access.role } : null
   },
 })
 
@@ -29,7 +26,7 @@ export const signupStatus = mutation({
   returns: v.union(v.literal("available"), v.literal("denied"), v.literal("existing")),
   handler: async (ctx, args) => {
     const email = args.email.trim().toLowerCase()
-    if (!isAllowedAdminEmail(email)) return "denied"
+    if (!(await isAllowedAdminEmail(ctx, email))) return "denied"
 
     const account = await ctx.db
       .query("authAccounts")

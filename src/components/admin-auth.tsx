@@ -3,7 +3,7 @@
 import { useAuthActions } from "@convex-dev/auth/react"
 import { useConvex, useConvexAuth, useQuery } from "convex/react"
 import type { ReactNode, SubmitEvent } from "react"
-import { useCallback, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { api } from "#/_generated/api"
 
 type AuthMode = "signIn" | "signUp"
@@ -37,21 +37,14 @@ function AdminPanel({ children }: { children?: ReactNode }) {
   const { signOut } = useAuthActions()
   const handleSignOut = useCallback(() => void signOut(), [signOut])
 
-  if (viewer === undefined) {
-    return <p className="text-sm">Checking your access...</p>
-  }
+  useEffect(() => {
+    if (viewer === null) void signOut()
+  }, [viewer, signOut])
 
-  if (viewer === null) {
+  if (!viewer) {
     return (
-      <div className="max-w-md space-y-6">
-        <p>Your account no longer has access to this admin area.</p>
-        <button
-          className="rounded-full border-[0.75px] border-current px-6 py-3 text-sm font-semibold uppercase hover:bg-burgundy hover:text-cream"
-          onClick={handleSignOut}
-          type="button"
-        >
-          Log out
-        </button>
+      <div className="grid min-h-dvh place-items-center bg-cream text-sm text-deep-brown">
+        Checking your access...
       </div>
     )
   }

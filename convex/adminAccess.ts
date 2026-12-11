@@ -1,16 +1,10 @@
-import { env } from "./_generated/server"
+import type { QueryCtx } from "./_generated/server"
+import { normalizeEmail, roleForEmail } from "./access"
 
 export const ADMIN_ACCESS_DENIED = "ADMIN_ACCESS_DENIED"
 
-export function normalizeEmail(email: string) {
-  return email.trim().toLowerCase()
-}
+export { normalizeEmail }
 
-export function isAllowedAdminEmail(email: string) {
-  const allowedEmails = (env.ADMIN_ALLOWED_EMAILS ?? "")
-    .split(/[;,\n]/)
-    .map(normalizeEmail)
-    .filter(Boolean)
-
-  return allowedEmails.includes(normalizeEmail(email))
+export async function isAllowedAdminEmail(ctx: QueryCtx, email: string) {
+  return (await roleForEmail(ctx, email)) !== null
 }
