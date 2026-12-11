@@ -104,7 +104,7 @@ function AdminAuthForm() {
       setSubmitting(true)
 
       try {
-        const status = await convex.query(api.admin.signupStatus, { email })
+        const status = await convex.mutation(api.admin.signupStatus, { email })
         if (status === "denied") {
           setError("This email is not authorized to access the admin area.")
           return
