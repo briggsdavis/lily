@@ -9,7 +9,12 @@ import type { FocusEvent, KeyboardEvent as ReactKeyboardEvent, SyntheticEvent } 
 import { useDisabledPages } from "@/components/page-visibility"
 import { TransitionLink } from "@/components/transition-link"
 import { menuCategories } from "@/data/menu"
-import { externalLinkProps, siteRoutes, topLevelPath } from "@/data/site-navigation"
+import {
+  externalLinkProps,
+  reservationUrl,
+  siteRoutes,
+  topLevelPath,
+} from "@/data/site-navigation"
 import { publicMenuPagesRef } from "@/lib/admin-api"
 import { isPageEnabled } from "@/lib/page-visibility"
 
@@ -145,8 +150,9 @@ export function Navbar({
         </ul>
         <TransitionLink
           className={`flex min-h-12 items-center justify-center rounded-full bg-pink px-7 text-sm font-semibold text-dark-green uppercase transition-[opacity,transform] duration-700 ease-lily active:scale-[0.98] ${menuOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
-          href="/contact?reason=reservation"
+          href={reservationUrl}
           onNavigate={closeMenu}
+          {...externalLinkProps(reservationUrl)}
           style={{ transitionDelay: menuOpen ? `${120 + routes.length * 60}ms` : "0ms" }}
         >
           Reserve a table
@@ -187,8 +193,9 @@ export function Navbar({
               <TransitionLink
                 className={`rounded-full bg-cream px-4 py-2.5 text-[0.65rem] font-bold text-burgundy uppercase transition-opacity duration-300 ${menuOpen ? "pointer-events-none opacity-0" : "opacity-100"}`}
                 tabIndex={menuOpen ? -1 : undefined}
-                href="/contact?reason=reservation"
+                href={reservationUrl}
                 onNavigate={closeMenu}
+                {...externalLinkProps(reservationUrl)}
               >
                 Reserve
               </TransitionLink>

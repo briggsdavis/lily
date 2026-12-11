@@ -10,6 +10,7 @@ import {
 import { usePageMedia, MediaImage } from "@/components/page-media"
 import { PillLink } from "@/components/pill-button"
 import { TransitionLink } from "@/components/transition-link"
+import { reservationUrl } from "@/data/site-navigation"
 
 type EveningChoice = {
   alt: string
@@ -153,7 +154,7 @@ export function AboutEvening({
                 <PillLink
                   field={`${prefix}${index + 1}.button`}
                   color="cream"
-                  href={choice.href ?? "/contact?reason=reservation"}
+                  href={choice.href ?? reservationUrl}
                 >
                   {choice.cta ?? `Reserve for ${choice.label.toLowerCase()}`}
                 </PillLink>
@@ -244,7 +245,7 @@ export function AboutEvening({
           <PillLink
             field={owned ? `${prefix}${active + 1}.button` : undefined}
             color="cream"
-            href={resolvedChoices[active].href ?? "/contact?reason=reservation"}
+            href={resolvedChoices[active].href ?? reservationUrl}
           >
             {resolvedChoices[active].cta ??
               `Reserve for ${resolvedChoices[active].label.toLowerCase()}`}

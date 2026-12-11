@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation"
 import { DoubleFrame } from "@/components/double-frame"
 import { PillLink } from "@/components/pill-button"
 import { ReserveNavigationMarquee } from "@/components/reserve-navigation-marquee"
-import { hasReserveCta, topLevelSection } from "@/data/site-navigation"
+import { hasReserveCta, reservationUrl, topLevelSection } from "@/data/site-navigation"
 
 export function ReserveCta() {
   const pathname = usePathname()
@@ -47,7 +47,7 @@ export function ReserveCta() {
           Join us in the dining room for dinner, cocktails, or both.
         </p>
         <span className="relative reveal-delay-320" data-reveal>
-          <PillLink color="cream" href="/contact?reason=reservation">
+          <PillLink color="cream" href={reservationUrl}>
             Book a table
           </PillLink>
         </span>

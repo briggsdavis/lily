@@ -450,7 +450,7 @@ function EditDialog({
                   className={adminInput}
                   value={href}
                   onChange={(event) => setHref(event.target.value)}
-                  placeholder="/contact?reason=reservation"
+                  placeholder="/menu"
                 />
               </label>
             )}

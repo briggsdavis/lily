@@ -11,6 +11,7 @@ import { PillLink } from "@/components/pill-button"
 import { RotatingCrest } from "@/components/rotating-crest"
 import { ScrollRevealImage } from "@/components/scroll-reveal-image"
 import { ScrollTilt } from "@/components/scroll-tilt"
+import { reservationUrl } from "@/data/site-navigation"
 import { isPageEnabled } from "@/lib/page-visibility"
 
 export function HomeContent() {
@@ -50,7 +51,7 @@ export function HomeContent() {
                   <PillLink
                     field="home.hero.reservation"
                     color="cream"
-                    href="/contact?reason=reservation"
+                    href={reservationUrl}
                   >
                     Reserve a table
                   </PillLink>
@@ -225,7 +226,7 @@ export function HomeContent() {
               <PillLink
                 field="home.cooking.reservation"
                 color="cream"
-                href="/contact?reason=reservation"
+                href={reservationUrl}
               >
                 Reserve a table
               </PillLink>

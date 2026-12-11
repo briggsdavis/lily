@@ -3,6 +3,7 @@ import { CSSProperties, useEffect, useRef } from "react"
 import { EditableText, useEditorMode, MediaEditControl } from "@/components/page-content"
 import { MediaImage } from "@/components/page-media"
 import { PillLink } from "@/components/pill-button"
+import { reservationUrl } from "@/data/site-navigation"
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value))
 const ease = (value: number) => value * value * (3 - 2 * value)
@@ -129,7 +130,7 @@ export function ScrollRevealImage() {
           className="absolute inset-x-0 top-[62%] z-10 flex justify-center will-change-[opacity,transform]"
           style={editing ? undefined : reserveButtonStyle}
         >
-          <PillLink field="home.evening.button" color="cream" href="/contact?reason=reservation">
+          <PillLink field="home.evening.button" color="cream" href={reservationUrl}>
             Reserve a table
           </PillLink>
         </div>

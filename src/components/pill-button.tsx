@@ -2,6 +2,7 @@
 import type { MouseEventHandler, ReactNode } from "react"
 import { usePageContent } from "@/components/page-content"
 import { TransitionLink } from "@/components/transition-link"
+import { externalLinkProps, resolveReservationHref } from "@/data/site-navigation"
 
 const colorStyles = {
   wineCream: { button: "text-cream", text: "text-wine", fill: "bg-cream" },
@@ -90,7 +91,9 @@ export function PillLink({
   const content = usePageContent()
   const styles = colorStyles[color]
   const label = field && content?.fields[field] !== undefined ? content.fields[field] : children
-  const destination = field ? (content?.fields[field + ".href"] ?? href) : href
+  const destination = resolveReservationHref(
+    field ? (content?.fields[field + ".href"] ?? href) : href,
+  )
   if (content?.editing)
     return (
       <button
@@ -118,6 +121,7 @@ export function PillLink({
       className={`group relative isolate inline-flex min-h-12 min-w-36 items-center justify-center overflow-hidden rounded-full border-[1.5px] border-current px-7 py-3 text-sm font-semibold uppercase transition-transform duration-700 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current active:scale-[0.98] ${styles.button}`}
       href={destination}
       onNavigate={onNavigate}
+      {...externalLinkProps(destination)}
     >
       <span className="relative text-center">{label}</span>
       <span

@@ -8,6 +8,15 @@ export const siteRoutes = [
   { href: "/contact", label: "Contact" },
 ] as const
 
+export const openTableRid = "1573246"
+export const reservationUrl = `https://www.opentable.com/restref/client/?rid=${openTableRid}&restref=${openTableRid}&lang=en-US&ot_source=Restaurant%20website`
+
+const legacyReservationHref = "/contact?reason=reservation"
+
+export function resolveReservationHref(href: string) {
+  return href === legacyReservationHref ? reservationUrl : href
+}
+
 const reserveCtaSections = new Set(["", "about", "catering", "events", "menu"])
 
 export function externalLinkProps(href: string) {
