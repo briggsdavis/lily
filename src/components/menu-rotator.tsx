@@ -195,6 +195,7 @@ function MenuRotatorContent({
                 >
                   <TransitionLink
                     href={`/menu/${category.slug}`}
+                    prefetch={false}
                     data-active={index === active}
                     className={`group relative block w-full cursor-pointer py-8 pl-6 text-left focus-visible:outline-none md:pl-7 lg:py-10 lg:pl-9 ${index === 0 ? "pt-0 lg:pt-0" : ""}`}
                     data-category-index={index}

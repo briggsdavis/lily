@@ -4,14 +4,16 @@ import { useQuery } from "convex/react"
 import { usePathname } from "next/navigation"
 import { createContext, useContext, type ReactNode } from "react"
 import { isPageEnabled, visibilityRef } from "@/lib/page-visibility"
+import { api } from "../../convex/_generated/api"
 
 const VisibilityContext = createContext<readonly string[]>([])
 export const useDisabledPages = () => useContext(VisibilityContext)
 
 function ConnectedVisibility({ children }: { children: ReactNode }) {
   const disabled = useQuery(visibilityRef, {})
+  const media = useQuery(api.pageMedia.list, {})
   const pathname = usePathname()
-  if (!pathname.startsWith("/admin") && disabled === undefined) {
+  if (!pathname.startsWith("/admin") && (disabled === undefined || media === undefined)) {
     return <main aria-busy="true" className="min-h-dvh bg-cream" />
   }
   if (!pathname.startsWith("/admin") && disabled && !isPageEnabled(pathname, disabled)) {

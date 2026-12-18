@@ -55,6 +55,7 @@ export function MenuGallery() {
                     aria-current={isActive ? "page" : undefined}
                     className="animated-underline text-xs font-bold tracking-[0.14em] uppercase md:text-sm"
                     href={href}
+                    prefetch={false}
                     scroll={false}
                   >
                     {category.name}

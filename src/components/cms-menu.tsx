@@ -54,6 +54,7 @@ export function CmsMenuGallery() {
                   aria-current={pathname === `/menu/${page.slug}` ? "page" : undefined}
                   className="animated-underline text-xs font-bold tracking-[0.14em] uppercase md:text-sm"
                   href={`/menu/${page.slug}`}
+                  prefetch={false}
                 >
                   {page.title}
                 </Link>

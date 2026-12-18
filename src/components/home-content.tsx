@@ -48,11 +48,7 @@ export function HomeContent() {
                   </EditableText>
                 </h1>
                 <div className="hero-stagger mt-8 animate-delay-720 md:mt-10">
-                  <PillLink
-                    field="home.hero.reservation"
-                    color="cream"
-                    href={reservationUrl}
-                  >
+                  <PillLink field="home.hero.reservation" color="cream" href={reservationUrl}>
                     Reserve a table
                   </PillLink>
                 </div>
@@ -223,11 +219,7 @@ export function HomeContent() {
               </EditableText>
             </p>
             <div className="flex flex-wrap gap-3 reveal-delay-320" data-reveal>
-              <PillLink
-                field="home.cooking.reservation"
-                color="cream"
-                href={reservationUrl}
-              >
+              <PillLink field="home.cooking.reservation" color="cream" href={reservationUrl}>
                 Reserve a table
               </PillLink>
               <PillLink field="home.cooking.menu" color="cream" href="/menu">

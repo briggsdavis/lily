@@ -9,12 +9,7 @@ import type { FocusEvent, KeyboardEvent as ReactKeyboardEvent, SyntheticEvent } 
 import { useDisabledPages } from "@/components/page-visibility"
 import { TransitionLink } from "@/components/transition-link"
 import { menuCategories } from "@/data/menu"
-import {
-  externalLinkProps,
-  reservationUrl,
-  siteRoutes,
-  topLevelPath,
-} from "@/data/site-navigation"
+import { externalLinkProps, reservationUrl, siteRoutes, topLevelPath } from "@/data/site-navigation"
 import { publicMenuPagesRef } from "@/lib/admin-api"
 import { isPageEnabled } from "@/lib/page-visibility"
 
@@ -261,6 +256,7 @@ export function Navbar({
                 data-menu-index={index}
                 data-menu-panel-link
                 href={`/menu/${category.slug}`}
+                prefetch={false}
                 key={category.slug}
                 onFocus={selectMenuCategory}
                 onKeyDown={leaveMenuPanel}
