@@ -63,6 +63,14 @@ export default defineSchema({
     sessionId: v.string(),
     timestamp: v.number(),
   }).index("by_timestamp", ["timestamp"]),
+  // One row of totals per finished UTC day, written by analytics.rollUp.
+  analyticsDays: defineTable({
+    eventViews: v.number(),
+    menuViews: v.number(),
+    pageViews: v.number(),
+    start: v.number(),
+    uniqueVisitors: v.number(),
+  }).index("by_start", ["start"]),
   cateringInquiries: defineTable({
     archived: v.boolean(),
     createdAt: v.number(),
